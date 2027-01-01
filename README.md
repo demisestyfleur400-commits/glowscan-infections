@@ -39,11 +39,12 @@ Le modèle publié a appris avec tous les patients. Il n'a donc pas encore de te
 
 ## Utiliser
 
-Les poids sont dans la version `v0.4.0` de ce dépôt (page « Releases »). Place `modele_infections.onnx` dans `modele/`.
+Le modèle est dans `modele/modele_infections.onnx` (99 Mo). Ses poids sont enregistrés en demi-précision pour alléger le
+téléchargement : sur 80 photos, l'écart avec l'original est d'au plus 0,002 et aucune réponse ne change.
 
 ```bash
 pip install -e ".[test]"
-(cd modele && sha256sum -c --ignore-missing EMPREINTES.sha256)
+(cd modele && sha256sum -c EMPREINTES.sha256)
 python -m infections.predict --model modele photo.jpg
 ```
 

@@ -5,5 +5,6 @@ data/
 sorties/
 *.pth
 *.onnx
+!modele/modele_infections.onnx
 *.jpg
 *.png
