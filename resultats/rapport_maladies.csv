@@ -1,0 +1,15 @@
+maladie,I-III (Monk 6+),IV,V,VI,photos,cas
+dermatophytose,0,31,25,0,56,26
+pityriasis_versicolor,0,4,4,1,9,7
+candidose,0,2,1,0,3,2
+impetigo,3,32,12,1,48,23
+folliculite,3,56,22,1,82,41
+cellulite,3,7,0,0,10,4
+furoncle,0,2,6,1,9,7
+herpes,0,33,9,0,42,22
+zona,1,15,9,0,25,13
+verrue,0,15,6,0,21,9
+molluscum,2,8,7,0,17,10
+gale,0,2,6,0,8,3
+autre_infection,4,26,26,1,57,26
+non_infectieux,38,601,290,36,965,472

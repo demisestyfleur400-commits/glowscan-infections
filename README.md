@@ -1,0 +1,84 @@
+# GlowScan infections v0.4
+
+> **Prototype de recherche. Ne pas utiliser pour un patient.** Ce modèle n'est pas un dispositif médical. Il se trompe
+> souvent et ne remplace pas l'avis d'un soignant.
+>
+> **Research prototype. Do not use for patient care.** Not a medical device. An English summary is at the end.
+
+GlowScan infections cherche, sur une photo, si une lésion de peau foncée (phototypes IV à VI) ressemble à une infection.
+Le but est d'arriver à un modèle ouvert pour les peaux africaines. **Ce n'est pas encore le cas :** les photos publiques
+disponibles viennent de volontaires aux États-Unis.
+
+## Ce que vaut le modèle
+
+Mesure sur 665 patients à peau foncée, dont 193 avec une infection : moyenne de 5 découpages par patient, avec
+l'intervalle de confiance à 95 %. Chaque patient est jugé par un modèle qui ne l'a jamais vu.
+
+| Mesure | Résultat |
+|---|---|
+| AUROC, infection ou non (le hasard donne 0,50) | 0,73 (0,70 à 0,76) |
+| Infections trouvées en alertant dès « incertain » | 91 % (86 à 95) |
+| Patients sans infection laissés tranquilles à ce réglage | **27 % (20 à 34)** |
+| Réponse « probable » juste | 70 sur 117 |
+| Réponse « peu probable » fausse | **18 sur 147** |
+| Nom exact de la maladie donné | 55 infections sur 193 |
+
+Sans photos de peaux I à III à l'apprentissage, l'AUROC est de 0,63. Ces photos ne servent jamais à la mesure.
+Détail par maladie et par phototype : [`resultats/v0.4_peaux_1_a_6`](resultats/v0.4_peaux_1_a_6/rapport_clinique.md).
+
+Le modèle publié a appris avec tous les patients. Il n'a donc pas encore de test indépendant.
+
+## Limites
+
+- Les étiquettes sont des avis de dermatologues sur photo, sans prélèvement.
+- Il y a 10 à 41 patients par maladie nommée, et 5 infections seulement sur phototype VI.
+- Les cas où l'infection est citée sans arriver en tête sont exclus. La vraie vie est plus difficile.
+- Sur 71 patients d'articles médicaux, les versions précédentes avaient une AUROC de 0,56 à 0,65. La v0.4 n'y a pas été
+  mesurée.
+- Le modèle ne cherche pas les cancers ni les urgences.
+
+## Utiliser
+
+Les poids sont dans la version `v0.4.0` de ce dépôt (page « Releases »). Place `modele_infections.onnx` dans `modele/`.
+
+```bash
+pip install -e ".[test]"
+(cd modele && sha256sum -c --ignore-missing EMPREINTES.sha256)
+python -m infections.predict --model modele photo.jpg
+```
+
+## Refaire l'entraînement
+
+Les photos et les étiquettes sont téléchargées depuis le stockage public de SCIN. Une carte graphique est conseillée.
+
+```bash
+python -m infections.fetch_african_infectious_derm --data data/infections
+curl -O https://dl.fbaipublicfiles.com/convnext/convnext_small_22k_1k_224.pth
+python -m infections.crossval --data data/infections --weights convnext_small_22k_1k_224.pth --out sorties/reference \
+  --reinforce --epochs 12 --patience 4
+python -m pytest
+```
+
+## Données
+
+- [SCIN](https://github.com/google-research-datasets/scin), photos envoyées par des volontaires et étiquetées par des
+  dermatologues. 1 352 photos de phototype IV à VI, ou de teinte Monk 6 et plus, et 2 350 photos de phototype I à III ou
+  non renseigné.
+- Photos triées : illisibles, trop petites, floues ou en double retirées. Métadonnées EXIF effacées.
+- **Aucune photo ni donnée de patient GlowScan n'a servi, et aucune photo n'est publiée ici.**
+
+## Licence
+
+Code et poids : [Apache 2.0](LICENSE). Les sources à citer et leurs conditions sont dans [LICENCES.md](LICENCES.md) :
+SCIN (SCIN Data Use License) et ConvNeXt (MIT, Meta). Les poids de départ ont été entraînés sur ImageNet, dont les images
+sont réservées à la recherche non commerciale : prends un avis juridique avant un usage commercial.
+
+GlowScan n'est ni approuvé ni soutenu par Google, Meta ou les auteurs des données.
+
+## English summary
+
+Research prototype that estimates whether a skin photo shows an infection, evaluated only on darker skin (Fitzpatrick IV
+to VI, or Monk 6 and above). Cross-validated by patient on 665 SCIN cases (193 infections): AUROC 0.73 (95% CI 0.70 to
+0.76). At 91% sensitivity, specificity is only 27%. Labels are dermatologists' opinions from photos, and contributors
+live in the United States, not Africa. There is no independent test set yet. **Do not use it for patient care.** Code and
+weights: Apache 2.0. See [LICENCES.md](LICENCES.md) for the SCIN, ConvNeXt and ImageNet terms.

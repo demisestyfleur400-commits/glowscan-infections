@@ -1,0 +1,9 @@
+,non_infectieux,dermatophytose,impetigo,folliculite,herpes,zona,molluscum,autre_infection
+non_infectieux,387,5,13,10,4,6,0,47
+dermatophytose,21,0,0,0,0,0,0,5
+impetigo,13,0,4,1,1,0,0,4
+folliculite,32,0,1,4,0,2,0,2
+herpes,11,0,5,0,0,2,0,4
+zona,8,0,3,1,0,0,0,1
+molluscum,7,0,1,0,0,0,0,2
+autre_infection,38,3,2,1,0,2,0,12

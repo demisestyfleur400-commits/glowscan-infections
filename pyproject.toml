@@ -1,0 +1,19 @@
+[project]
+name = "glowscan-infections"
+version = "0.4.0"
+description = "Prototype de recherche : infections cutanées sur peaux foncées (phototypes IV à VI)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENCES.md"]
+dependencies = ["numpy>=2", "pandas", "pyarrow", "pillow", "scikit-learn", "scipy", "torch", "torchvision", "timm", "onnx", "onnxscript", "onnxruntime"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["glowscan_model", "infections"]
