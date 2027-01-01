@@ -60,6 +60,22 @@ python -m infections.crossval --data data/infections --weights convnext_small_22
 python -m pytest
 ```
 
+## Refaire les analyses de l'article
+
+Les réponses des deux versions sur les 665 cas sont dans `resultats/predictions`. Cette commande recalcule les intervalles,
+les tests et les résultats par phototype et par sexe, sans photo ni carte graphique :
+
+```bash
+mkdir -p data/infections
+curl -o data/infections/scin_cases.csv https://storage.googleapis.com/dx-scin-public-data/dataset/scin_cases.csv
+python -m infections.analyses --reference resultats/predictions/peaux_foncees_seules.csv \
+  --candidate resultats/predictions/avec_peaux_claires.csv --scin data/infections --out resultats/article
+```
+
+Le test de McNemar, l'intervalle de Nadeau et Bengio et l'analyse par sexe ont été ajoutés après avoir vu les résultats.
+Le témoin DINOv2 est calculé par `infections/frozen.py`, ses résultats sont dans `resultats/dinov2_*`.
+Les versions des logiciels, et celles qui n'ont pas été notées, sont dans [ENVIRONNEMENT.md](ENVIRONNEMENT.md).
+
 ## Données
 
 - [SCIN](https://github.com/google-research-datasets/scin), photos envoyées par des volontaires et étiquetées par des

@@ -1,0 +1,299 @@
+{
+  "cas": 665,
+  "infections": 193,
+  "mesures": {
+    "reference": {
+      "auroc": {
+        "moyenne": 0.6266132900517294,
+        "bas": 0.5683905355696772,
+        "haut": 0.6848360445337816,
+        "min": 0.5642659279778394,
+        "max": 0.6825484764542936
+      },
+      "sensibilite_bas": {
+        "moyenne": 0.8968960863697706,
+        "bas": 0.819417424055166,
+        "haut": 0.9743747486843751,
+        "min": 0.8205128205128205,
+        "max": 0.9736842105263158
+      },
+      "specificite_bas": {
+        "moyenne": 0.16960806270996637,
+        "bas": 0.09218067270460392,
+        "haut": 0.2470354527153288,
+        "min": 0.09574468085106383,
+        "max": 0.24468085106382978
+      },
+      "sensibilite_haut": {
+        "moyenne": 0.21228070175438596,
+        "bas": 0.09004708218139353,
+        "haut": 0.3345143213273784,
+        "min": 0.1282051282051282,
+        "max": 0.358974358974359
+      },
+      "specificite_haut": {
+        "moyenne": 0.9151847704367302,
+        "bas": 0.8742992256131227,
+        "haut": 0.9560703152603377,
+        "min": 0.8617021276595744,
+        "max": 0.9473684210526315
+      }
+    },
+    "candidate": {
+      "auroc": {
+        "moyenne": 0.7291336878677009,
+        "bas": 0.7006962482440066,
+        "haut": 0.7575711274913953,
+        "min": 0.7011080332409971,
+        "max": 0.7509547190398255
+      },
+      "sensibilite_bas": {
+        "moyenne": 0.9063427800269906,
+        "bas": 0.861437126358245,
+        "haut": 0.9512484336957363,
+        "min": 0.868421052631579,
+        "max": 0.9487179487179487
+      },
+      "specificite_bas": {
+        "moyenne": 0.2732138857782755,
+        "bas": 0.2028074017725064,
+        "haut": 0.3436203697840446,
+        "min": 0.2127659574468085,
+        "max": 0.3368421052631579
+      },
+      "sensibilite_haut": {
+        "moyenne": 0.3630229419703104,
+        "bas": 0.31327601651661846,
+        "haut": 0.4127698674240023,
+        "min": 0.3076923076923077,
+        "max": 0.39473684210526316
+      },
+      "specificite_haut": {
+        "moyenne": 0.9004255319148935,
+        "bas": 0.8688128794221376,
+        "haut": 0.9320381844076494,
+        "min": 0.8723404255319149,
+        "max": 0.9263157894736842
+      }
+    }
+  },
+  "ecart_bootstrap": {
+    "auroc": {
+      "reference": 0.6266132900517294,
+      "experience": 0.7291336878677009,
+      "ecart": 0.10252039781597155,
+      "ecart_bas": 0.0637980174184278,
+      "ecart_haut": 0.14211709986051357
+    },
+    "spécificité à 80 % de sensibilité": {
+      "reference": 0.26904815229563267,
+      "experience": 0.5298320268756999,
+      "ecart": 0.2607838745800672,
+      "ecart_bas": 0.07034602463605828,
+      "ecart_haut": 0.31380235162374026
+    },
+    "spécificité à 90 % de sensibilité": {
+      "reference": 0.15455767077267638,
+      "experience": 0.2546248600223964,
+      "ecart": 0.10006718924972005,
+      "ecart_bas": 0.010479843225084022,
+      "ecart_haut": 0.2445123180291153
+    }
+  },
+  "ecart_nadeau_bengio": {
+    "ecart": 0.10252039781597151,
+    "bas": -0.0012408229794842185,
+    "haut": 0.20628161861142724
+  },
+  "reponses": {
+    "Infections trouvées, seuil bas": {
+      "reference": 173,
+      "candidate": 175,
+      "total": 193,
+      "seulement_reference": 12,
+      "seulement_candidate": 14,
+      "p": 0.8450189828872681
+    },
+    "Fausses alertes, seuil bas": {
+      "reference": 392,
+      "candidate": 343,
+      "total": 472,
+      "seulement_reference": 87,
+      "seulement_candidate": 38,
+      "p": 1.3863036120401227e-05
+    },
+    "Infections trouvées, seuil haut": {
+      "reference": 41,
+      "candidate": 70,
+      "total": 193,
+      "seulement_reference": 10,
+      "seulement_candidate": 39,
+      "p": 3.845911694355664e-05
+    },
+    "Fausses alertes, seuil haut": {
+      "reference": 40,
+      "candidate": 47,
+      "total": 472,
+      "seulement_reference": 21,
+      "seulement_candidate": 28,
+      "p": 0.3916029105474905
+    },
+    "Infections bien nommées": {
+      "reference": 20,
+      "candidate": 55,
+      "total": 193,
+      "seulement_reference": 14,
+      "seulement_candidate": 49,
+      "p": 1.1123023000449022e-05
+    },
+    "Cas non infectieux bien classés": {
+      "reference": 387,
+      "candidate": 333,
+      "total": 472,
+      "seulement_reference": 97,
+      "seulement_candidate": 43,
+      "p": 5.815464798668522e-06
+    }
+  },
+  "calibration": {
+    "reference": [
+      {
+        "patients": 133,
+        "annoncee": 0.16313712599417313,
+        "reelle": 0.21804511278195488
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.2255188778961998,
+        "reelle": 0.19548872180451127
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.27755871246911096,
+        "reelle": 0.23308270676691728
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.33482883305983374,
+        "reelle": 0.3383458646616541
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.47124606685824894,
+        "reelle": 0.46616541353383456
+      }
+    ],
+    "candidate": [
+      {
+        "patients": 133,
+        "annoncee": 0.10976672569635361,
+        "reelle": 0.13533834586466165
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.18553627277930232,
+        "reelle": 0.12030075187969924
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.25239377082935716,
+        "reelle": 0.2932330827067669
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.3425079159669708,
+        "reelle": 0.3157894736842105
+      },
+      {
+        "patients": 133,
+        "annoncee": 0.5516561413709997,
+        "reelle": 0.5864661654135338
+      }
+    ]
+  },
+  "caracteristiques": {
+    "femmes": 212,
+    "hommes": 119,
+    "sexe non précisé": 334,
+    "âge connu": 278,
+    "moins de 40 ans": 174,
+    "origine déclarée": 347,
+    "noir ou afro-américain": 143
+  },
+  "groupes": {
+    "phototype IV": {
+      "cas": 402,
+      "infections": 114,
+      "reference": {
+        "auroc": 0.6397710791907452,
+        "bas": 0.5767835717630159,
+        "haut": 0.696204633846181
+      },
+      "candidate": {
+        "auroc": 0.7360721142947132,
+        "bas": 0.67933978410226,
+        "haut": 0.7897034883409618
+      }
+    },
+    "phototype V": {
+      "cas": 213,
+      "infections": 67,
+      "reference": {
+        "auroc": 0.618433984066168,
+        "bas": 0.5392308004499792,
+        "haut": 0.6917025365532619
+      },
+      "candidate": {
+        "auroc": 0.7375385690230889,
+        "bas": 0.6649215095583977,
+        "haut": 0.7982107391790256
+      }
+    },
+    "phototype VI": {
+      "cas": 27,
+      "infections": 5
+    },
+    "femmes": {
+      "cas": 212,
+      "infections": 63,
+      "reference": {
+        "auroc": 0.6262558869701726,
+        "bas": 0.5400996642246643,
+        "haut": 0.7097042124542124
+      },
+      "candidate": {
+        "auroc": 0.7441636141636142,
+        "bas": 0.6664012210012209,
+        "haut": 0.8153973268794696
+      }
+    },
+    "hommes": {
+      "cas": 119,
+      "infections": 39,
+      "reference": {
+        "auroc": 0.6042883743886571,
+        "bas": 0.47809103027175787,
+        "haut": 0.7269189998653923
+      },
+      "candidate": {
+        "auroc": 0.714800107686095,
+        "bas": 0.6124386787514395,
+        "haut": 0.8203312936539986
+      }
+    },
+    "sexe non précisé": {
+      "cas": 334,
+      "infections": 91,
+      "reference": {
+        "auroc": 0.6300508499341655,
+        "bas": 0.5589773101323706,
+        "haut": 0.6988070379488402
+      },
+      "candidate": {
+        "auroc": 0.7252087845083899,
+        "bas": 0.6594132862392093,
+        "haut": 0.7880556445915475
+      }
+    }
+  }
+}

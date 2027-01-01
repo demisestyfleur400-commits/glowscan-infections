@@ -4,7 +4,8 @@ Ce modèle n'est ni approuvé ni soutenu par Google, Meta ou les auteurs des don
 
 - **SCIN (Skin Condition Image Network)**, Google LLC et Stanford Medicine. Données : <https://github.com/google-research-datasets/scin>. Licence, avec exclusion de garantie :
   SCIN Data Use License, <https://github.com/google-research-datasets/scin/blob/main/LICENSE>. Modifications : photos triées, dédoublonnées, réduites et
-  étiquettes regroupées pour l'apprentissage. Aucune photo n'est jointe. Toute tentative d'identifier une personne
+  étiquettes regroupées pour l'apprentissage. Aucune photo n'est jointe. Les fichiers de
+  `resultats/predictions` reprennent les identifiants de cas, les phototypes et les étiquettes regroupées de SCIN. Toute tentative d'identifier une personne
   est interdite.
 - **ConvNeXt**, Meta. Poids de départ : <https://github.com/facebookresearch/ConvNeXt>, modifiés par réentraînement. Licence ci-dessous.
 - **ImageNet** a servi à Meta pour entraîner les poids de départ. Ses images sont réservées à la recherche non
